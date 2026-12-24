@@ -1,0 +1,7 @@
+data/raw/
+data/linh_top_heads.txt
+data/nq*.json
+__pycache__/
+*.log
+*_smoke/
+results/*/partial.npz
