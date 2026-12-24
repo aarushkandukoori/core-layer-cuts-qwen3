@@ -19,7 +19,7 @@ old = json.load(open(args.old)) if args.old else None
 def ci(x):
     x = np.asarray(x, float)
     m = x[rng.integers(0, len(x), (B, len(x)))].mean(1)
-    return [round(float(x.mean()), 4), round(float(np.percentile(m, 2.5)), 4), round(float(np.percentile(m, 97.5)), 4)]
+    return [round(float(x.mean()), 6), round(float(np.percentile(m, 2.5)), 6), round(float(np.percentile(m, 97.5)), 6)]
 
 
 out = {}
@@ -41,7 +41,7 @@ for s in sizes:
                     share_cut_better=round(float((d > 0).mean()), 3))
         # spread of the gap if only 100 queries are drawn from these 1000
         sub = np.array([d[rng.choice(len(d), 100, replace=False)].mean() for _ in range(20000)])
-        o[g]['subsets100'] = dict(p2_5=round(float(np.percentile(sub, 2.5)), 4), p97_5=round(float(np.percentile(sub, 97.5)), 4),
+        o[g]['subsets100'] = dict(p2_5=round(float(np.percentile(sub, 2.5)), 6), p97_5=round(float(np.percentile(sub, 97.5)), 6),
                                   sd=round(float(sub.std()), 4))
         np.save(f'results/{s}/subsets100_{g}.npy', sub.astype(np.float32))
         okey = f'own_t{T}' if g == f'core_t{T}' else g
