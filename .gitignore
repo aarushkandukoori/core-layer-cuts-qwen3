@@ -12,5 +12,6 @@ results/figure_gap.*
 data/head_scores/
 results/sets2/
 results/summary2.json
-results/figure_loo_topk.*
+results/figure_loo.*
+results/figure_topk.*
 results/figure_depth.*

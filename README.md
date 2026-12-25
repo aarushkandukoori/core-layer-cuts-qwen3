@@ -47,6 +47,35 @@ The main runs of this study use top-8 head lists that the CoRe authors shared di
 To use such a list, put it at `data/linh_top_heads.txt` in the format `parse_heads.py` reads; `run.py` then adds those
 sets and also times the three depths.
 
+## Which heads carry the score, and how many heads to use (own pilot heads)
+
+A second run (`run_sets.py`, plan in `PLAN2.md`) scores many more head sets from the same pass per query, built from a
+full per-head score - the top K heads for K from 1 to 64, with and without the 50% cut; the top 8, 16 and 32 heads
+re-picked from the first d layers for every d from 1 to 28; and leave one out over the top 8 (drop each head in turn).
+The results below use the per-head scores from the 0.6B pilot (`data/pilot_core_score_t0.01.npy`).
+
+![Leave one out](results/figure_public2_loo.png)
+
+| | top 8 | top 16 | top 32 |
+|---|---|---|---|
+| Qwen3-0.6B, no cut | 0.596 | 0.566 | 0.544 |
+| Qwen3-0.6B, 50% cut | 0.511 | 0.508 | 0.493 |
+| Qwen3-1.7B, no cut | 0.644 | 0.619 | 0.594 |
+| Qwen3-1.7B, 50% cut | 0.556 | 0.547 | 0.540 |
+
+- Leave one out - with all layers, dropping 16-8 or 17-12 costs the most (0.007 to 0.010), while dropping 14-14
+  raises nDCG@10 by 0.018 (0.6B) and 0.019 (1.7B). Under the cut, 13-6 carries the list (0.024 and 0.034).
+- More heads - top 16 and top 32 score lower than top 8 with these pilot scores, with or without the cut.
+- Every cut depth - re-picking the top 8 from the first d layers gives exactly the full-model scores from 18 layers on,
+  at both sizes.
+
+![Every cut depth](results/figure_public2_depth.png)
+
+All numbers are in `results/public_summary2.json`. Run it with `python3 run_sets.py --size 0.6b` (about 25 minutes on
+an M4, peak memory about 1.4 GB), `--size 1.7b` (about 57 minutes, about 2.7 GB), then `python3 analyze2.py`.
+Per-head score files from the CoRe authors, if you have them, go in `data/head_scores/qwen3-<size>/` and add the same
+sets for each temperature; they are not in this repo.
+
 ## Run it
 
     pip install mlx mlx-lm numpy scipy matplotlib
