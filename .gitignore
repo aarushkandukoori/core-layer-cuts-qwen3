@@ -9,3 +9,8 @@ results/0.6b/
 results/1.7b/
 results/summary.json
 results/figure_gap.*
+data/head_scores/
+results/sets2/
+results/summary2.json
+results/figure_loo_topk.*
+results/figure_depth.*
